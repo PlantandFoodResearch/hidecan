@@ -7,6 +7,12 @@
 #'
 #' @export
 run_hidecan_shiny <- function(){
+  if (!requireNamespace("shinyFeedback", quietly = TRUE)) {
+    stop("The 'shinyFeedback' package is required to run the HIDECAN shiny app. ",
+         "Please install it with install.packages(\"shinyFeedback\").",
+         call. = FALSE)
+  }
+
   app_dir <- system.file("shiny_apps/hidecan_shiny.R", package = "hidecan")
 
   shiny::runApp(app_dir, display.mode = "normal")
