@@ -327,8 +327,10 @@ server <- function(input, output, session){
 
   plot_nrows <- reactive({
     res <- input$nrows
-    print(res)
-    if(missing(res) | is.na(res)) res <- NULL
+
+    if (is.null(res) || length(res) != 1L || is.na(res)) {
+      return(NULL)
+    }
 
     res
   })
